@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1c">
+  <title>Join MHS | Moonlight Haimiya Squad</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .join-wrapper {
+      min-height: 85vh;
+      display: grid;
+      place-items: center;
+      padding: 45px 20px;
+    }
+
+    .join-card {
+      width: min(100%, 440px);
+      padding: 35px;
+      border: 1px solid rgba(183, 125, 255, .4);
+      border-radius: 22px;
+      background: rgba(17, 19, 44, .94);
+      box-shadow: 0 0 25px rgba(153, 83, 255, .14);
+    }
+
+    .join-card h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .join-subtitle {
+      text-align: center;
+      color: #aaaac5;
+      margin-bottom: 25px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .auth-tabs button {
+      flex: 1;
+      padding: 11px;
+      border: 1px solid #62508d;
+      border-radius: 10px;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .auth-tabs button.active {
+      background: #49316f;
+      border-color: #c28aff;
+    }
+
+    .join-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .join-form label {
+      color: #ddd6f5;
+      font-size: .9rem;
+    }
+
+    .join-form input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 13px;
+      color: white;
+      background: #0b0e22;
+      border: 1px solid #51456e;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .join-form input:focus {
+      border-color: #c28aff;
+      box-shadow: 0 0 12px #a65bff44;
+    }
+
+    .auth-submit {
+      margin-top: 8px;
+      padding: 14px;
+      color: white;
+      border: 1px solid #c28aff;
+      border-radius: 10px;
+      background: linear-gradient(110deg, #54347e, #913e86);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .auth-submit:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #auth-message {
+      min-height: 24px;
+      text-align: center;
+      font-size: .9rem;
+      color: #d9b8ff;
+    }
+
+    .join-note {
+      color: #9694b0;
+      text-align: center;
+      font-size: .8rem;
+      margin-top: 22px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 480px) {
+      .join-card {
+        padding: 25px 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">MOONLIGHT HAIMIYA SQUAD</a>
+    <a href="index.html" class="nav-link">← Home</a>
+  </header>
+
+  <main class="join-wrapper">
+    <section class="join-card">
+
+      <h1>Join Our Squad</h1>
+      <p class="join-subtitle">
+        Under the same moon, we shine.
+      </p>
+
+      <div class="auth-tabs">
+        <button id="signup-tab" class="active" type="button">
+          Sign Up
+        </button>
+        <button id="login-tab" type="button">
+          Login
+        </button>
+      </div>
+
+      <form id="signup-form" class="join-form">
+
+        <label>
+          Display Name
+          <input id="display-name" type="text"
+            maxlength="40" autocomplete="name"
+            placeholder="Your name" required>
+        </label>
+
+        <label>
+          Email
+          <input id="signup-email" type="email"
+            autocomplete="email"
+            placeholder="you@example.com" required>
+        </label>
+
+        <label>
+          Password
+          <input id="signup-password" type="password"
+            minlength="8" autocomplete="new-password"
+            placeholder="At least 8 characters" required>
+        </label>
+
+        <button class="auth-submit" type="submit">
+          Create Account
+        </button>
+
+      </form>
+
+      <form id="login-form" class="join-form" hidden>
+
+        <label>
+          Email
+          <input id="login-email" type="email"
+            autocomplete="email"
+            placeholder="you@example.com" required>
+        </label>
+
+        <label>
+          Password
+          <input id="login-password" type="password"
+            autocomplete="current-password"
+            placeholder="Your password" required>
+        </label>
+
+        <button class="auth-submit" type="submit">
+          Login to MHS
+        </button>
+
+      </form>
+
+      <p id="auth-message" role="status" aria-live="polite"></p>
+
+      <p class="join-note">
+        By joining, you agree to follow the MHS community rules.
+      </p>
+
+    </section>
+  </main>
+
+  <script type="module">
+    import { signUp, signIn } from "./auth.js";
+
+    const signupTab = document.getElementById("signup-tab");
+    const loginTab = document.getElementById("login-tab");
+    const signupForm = document.getElementById("signup-form");
+    const loginForm = document.getElementById("login-form");
+    const message = document.getElementById("auth-message");
+
+    function showTab(tab) {
+      const isSignup = tab === "signup";
+
+      signupForm.hidden = !isSignup;
+      loginForm.hidden = isSignup;
+
+      signupTab.classList.toggle("active", isSignup);
+      loginTab.classList.toggle("active", !isSignup);
+
+      message.textContent = "";
+    }
+
+    signupTab.addEventListener("click", () => showTab("signup"));
+    loginTab.addEventListener("click", () => showTab("login"));
+
+    signupForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const button = signupForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      message.textContent = "Creating your account...";
+
+      try {
+        const result = await signUp(
+          document.getElementById("display-name").value.trim(),
+          document.getElementById("signup-email").value.trim(),
+          document.getElementById("signup-password").value
+        );
+
+        message.textContent = result.session
+          ? "Welcome to MHS! Account created."
+          : "Account created! Please verify your email before logging in.";
+
+        signupForm.reset();
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const button = loginForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      message.textContent = "Signing in...";
+
+      try {
+        await signIn(
+          document.getElementById("login-email").value.trim(),
+          document.getElementById("login-password").value
+        );
+
+        message.textContent = "Login successful! Opening MHS...";
+
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 700);
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
