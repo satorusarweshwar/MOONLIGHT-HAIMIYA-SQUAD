@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09051d">
+  <meta name="description" content="Moonlight Haimiya Squad - Together under the Moonlight.">
+  <title>MOONLIGHT HAIMIYA SQUAD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header class="navbar">
+    <a class="brand" href="#home">
+      <span class="moon-logo">☾</span>
+      <span>MOONLIGHT<br>HAIMIYA SQUAD</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+    <nav id="navigation">
+      <a class="active" href="#home">⌂ Home</a>
+      <a href="#about">♧ About</a>
+      <a href="fan-art.html">▧ Fan Art</a>
+      <a href="wallpapers.html">▧ Wallpapers</a>
+      <a href="events.html">▦ Events</a>
+      <a href="join.html">♟ Join</a>
+      <a href="rules.html">▣ Rules</a>
+      <a href="history.html">◉ History</a>
+    </nav>
+    <button class="moon-button" aria-label="Moonlight theme">☾</button>
+  </header>
+
+  <main id="home">
+    <section class="hero neon-frame">
+      <div class="hero-art">
+        <img src="assets/haimiya.webp" alt="Haimiya artwork"
+             onerror="this.style.display='none'">
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO OUR COMMUNITY</p>
+        <h1>MOONLIGHT<br>HAIMIYA SQUAD</h1>
+        <p class="hero-subtitle">Together under the Moonlight...<br>Forever as a Squad 💜</p>
+        <div class="hero-actions">
+          <a class="glow-button" href="join.html">Join MHS <span>＋</span></a>
+          <a class="outline-button" href="#about">Explore More <span>→</span></a>
+        </div>
+      </div>
+
+      <aside class="hero-side">
+        <div class="stat-card neon-frame">
+          <h3>♟ MHS Members</h3>
+          <strong id="memberCount">1,247</strong>
+          <p>👑 Total Members</p>
+        </div>
+        <div class="motto-card neon-frame">
+          <h3>✿ Our Motto</h3>
+          <p>“Dream • Create • Unite”</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel about-panel neon-frame" id="about">
+        <h2>⭐ About MHS</h2>
+        <div class="about-content">
+          <div class="about-image">
+            <img src="assets/haimiya.webp" alt="Haimiya">
+          </div>
+          <div>
+            <p>Moonlight Haimiya Squad (MHS) is a community dedicated to anime, creativity and friendship. We share our love through art, wallpapers, events and more!</p>
+            <a class="small-button" href="about.html">Learn More →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel members-panel neon-frame" id="members">
+        <div class="section-heading">
+          <h2>♟ Our Members</h2>
+          <input id="memberSearch" type="search" placeholder="Search members..." aria-label="Search members">
+        </div>
+        <div class="members-grid" id="membersGrid">
+          <div class="member-card">
+            <div class="avatar avatar-one">S</div>
+            <h3>Sarwesh</h3><p>Founder</p><small>Joined: Dec 2026</small>
+          </div>
+          <div class="member-card">
+            <div class="avatar avatar-two">A</div>
+            <h3>AnimeLover07</h3><p>Member</p><small>Joined: Dec 2026</small>
+          </div>
+          <div class="member-card">
+            <div class="avatar avatar-three">H</div>
+            <h3>Hikari</h3><p>Member</p><small>Joined: Dec 2026</small>
+          </div>
+          <div class="member-card">
+            <div class="avatar avatar-four">S</div>
+            <h3>ShadowRin</h3><p>Member</p><small>Joined: Dec 2026</small>
+          </div>
+          <div class="member-card">
+            <div class="avatar avatar-five">R</div>
+            <h3>RemFan_22</h3><p>Member</p><small>Joined: Dec 2026</small>
+          </div>
+        </div>
+        <p class="member-note">Showing sample members. Live member profiles will load from the database.</p>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel quick-panel neon-frame">
+        <h2>⚡ Quick Access</h2>
+        <div class="quick-links">
+          <a href="fan-art.html"><span>◉</span>Fan Art</a>
+          <a href="wallpapers.html"><span>▧</span>Wallpapers</a>
+          <a href="events.html"><span>▦</span>Events</a>
+          <a href="join.html"><span>♟</span>Join MHS</a>
+          <a href="rules.html"><span>⬡</span>Rules</a>
+          <a href="history.html"><span>◷</span>History</a>
+        </div>
+      </article>
+
+      <article class="panel updates-panel neon-frame">
+        <div class="section-heading">
+          <h2>📢 Latest Updates</h2>
+          <a href="announcements.html">View All →</a>
+        </div>
+        <ul class="updates-list">
+          <li><span>MHS community updates are coming soon!</span><time>Dec 27, 2026</time></li>
+          <li><span>Welcome to MOONLIGHT HAIMIYA SQUAD!</span><time>Dec 27, 2026</time></li>
+          <li><span>Our new website is under construction.</span><time>Dec 27, 2026</time></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel events-panel neon-frame">
+        <div class="section-heading">
+          <h2>▦ Upcoming Events</h2>
+          <a href="events.html">View All →</a>
+        </div>
+        <div class="event-content">
+          <div class="event-art">🌙</div>
+          <div>
+            <h3>First MHS Community Event</h3>
+            <span class="event-tag">Coming Soon</span>
+            <p>Stay tuned for our first squad event!</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel journey-panel neon-frame">
+        <h2>⭐ Our Journey</h2>
+        <div class="timeline">
+          <div><i></i><strong>2026</strong><p>Squad Begins</p></div>
+          <div><i></i><strong>2026</strong><p>Growing Together</p></div>
+          <div><i></i><strong>2027</strong><p>Aim Higher!</p></div>
+        </div>
+      </article>
+
+      <article class="panel join-panel neon-frame">
+        <div>
+          <h2>👑 Join Our Squad</h2>
+          <p>Be a part of the MHS family!<br>Register now and join the dream.</p>
+          <a class="glow-button" href="join.html">Join MHS →</a>
+        </div>
+        <div class="join-decoration">☾</div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer neon-frame">
+    <a class="brand" href="#home">
+      <span class="moon-logo">☾</span>
+      <span>MOONLIGHT<br>HAIMIYA SQUAD</span>
+    </a>
+    <div class="copyright">
+      <p>© 2026 MOONLIGHT HAIMIYA SQUAD. All rights reserved.</p>
+      <small>This is a fan-made website, not affiliated with Re:ZERO or its rights holders.</small>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Discord">◉</a>
+      <a href="#" aria-label="YouTube">▶</a>
+      <a href="#" aria-label="GitHub">⌘</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
