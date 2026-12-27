@@ -571,3 +571,32 @@ button, input { font: inherit; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .section-heading input { width: 100%; }
 }
+
+.mhs-member-card {
+  padding: 22px;
+  text-align: center;
+  background: rgba(20, 21, 48, 0.85);
+  border: 1px solid rgba(180, 125, 255, 0.35);
+  border-radius: 16px;
+  transition: 0.25s ease;
+}
+
+.mhs-member-card:hover {
+  border-color: #d59aff;
+  box-shadow: 0 0 18px rgba(181, 105, 255, 0.25);
+  transform: translateY(-4px);
+}
+
+.mhs-member-avatar {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #b98aff;
+}
+
+.mhs-member-username,
+.mhs-member-bio {
+  color: #aaa8c5;
+  font-size: 0.9rem;
+}
