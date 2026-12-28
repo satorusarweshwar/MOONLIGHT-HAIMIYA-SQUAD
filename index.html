@@ -55,9 +55,6 @@
 
       <aside class="hero-side">
         <div class="stat-card neon-frame">
-          <div class="members-grid" id="mhs-members-grid">
-  <!-- Members will load from Supabase -->
-          </div>
           <h3>♟ MHS Members</h3>
           <span id="mhs-member-count">0</span>
           <p>👑 Total Members</p>
@@ -84,33 +81,20 @@
       </article>
 
       <article class="panel members-panel neon-frame" id="members">
-        <div class="section-heading">
-          <h2>♟ Our Members</h2>
-          <input id="memberSearch" type="search" placeholder="Search members..." aria-label="Search members">
-        </div>
-        <div class="members-grid" id="membersGrid">
-          <div class="member-card">
-            <div class="avatar avatar-one">S</div>
-            <h3>Sarwesh</h3><p>Founder</p><small>Joined: Dec 2026</small>
-          </div>
-          <div class="member-card">
-            <div class="avatar avatar-two">A</div>
-            <h3>AnimeLover07</h3><p>Member</p><small>Joined: Dec 2026</small>
-          </div>
-          <div class="member-card">
-            <div class="avatar avatar-three">H</div>
-            <h3>Hikari</h3><p>Member</p><small>Joined: Dec 2026</small>
-          </div>
-          <div class="member-card">
-            <div class="avatar avatar-four">S</div>
-            <h3>ShadowRin</h3><p>Member</p><small>Joined: Dec 2026</small>
-          </div>
-          <div class="member-card">
-            <div class="avatar avatar-five">R</div>
-            <h3>RemFan_22</h3><p>Member</p><small>Joined: Dec 2026</small>
-          </div>
-        </div>
-        <p class="member-note">Showing sample members. Live member profiles will load from the database.</p>
+  <div class="section-heading">
+    <h2>♟ Our Members</h2>
+    <input id="memberSearch" type="search"
+      placeholder="Search members..."
+      aria-label="Search members">
+  </div>
+
+  <div class="members-grid" id="mhs-members-grid">
+    <p>Loading squad members...</p>
+  </div>
+
+  <p class="member-note">
+    Live members of Moonlight Haimiya Squad.
+  </p>
       </article>
     </section>
 
